@@ -8,8 +8,6 @@ Implementation of **Epsilon-Greedy** (decaying ε = 1/t) and **Thompson Sampling
 - **Reward model:** `X ~ N(μ, 1)` — Gaussian with known precision τ = 1
 - **TS prior:** `μ ~ N(0, 1)` (conjugate Normal-Normal update)
 
-Based on the class slides *DS-223 Bayesian A/B Testing* (Karen Hovhannisyan, AUA).
-
 ## Repository layout
 
 ```
@@ -74,11 +72,3 @@ Thompson       — cumulative reward ≈ 79,369    cumulative regret ≈ 631
 
 Both algorithms identify arm #4 (true mean = 4) as optimal and converge their
 estimates to the true values. The exact numbers depend on the random seed.
-
-## Bonus — suggested improvements
-
-See the end of `Bandit.py` for a detailed list: smarter ε-decay schedules
-(`max(ε_min, ε₀ · αᵗ)`, logarithmic decay), UCB1, Thompson Sampling with
-unknown precision (Normal-Gamma prior), Bayesian early-stopping, contextual
-bandits (LinUCB), batched updates for live deployments, and seed-averaged
-evaluation for statistically sound comparison.
